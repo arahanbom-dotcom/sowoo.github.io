@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소우(Sowoo) | AI 영상 스토리</title>
+    
+    <!-- 폰트 적용: Pretendard & Gmarket Sans -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Gmarket+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --cloud-dancer: #F0EEE9;
+            --mocha-mousse: #A38A75;
+            --wasabi: #B5D139;
+            --persimmon: #FF6B35;
+            --text-dark: #1A1816;       
+            --text-muted: #5A5652;      
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --soft-shadow: 0 25px 70px rgba(163, 138, 117, 0.2);
+            --font-main: 'Pretendard', sans-serif;
+            --font-heading: 'Gmarket Sans', sans-serif;
+        }
+
+        /* 부드러운 스크롤 효과 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--cloud-dancer);
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(255, 107, 53, 0.08) 0%, transparent 30%),
+                radial-gradient(circle at 90% 90%, rgba(181, 209, 57, 0.08) 0%, transparent 30%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            letter-spacing: -0.025em;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--soft-shadow);
+            border-radius: 40px;
+        }
+
+        /* Navigation */
+        nav { margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; padding: 25px 50px; }
+        
+        .logo { 
+            font-family: var(--font-heading); 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            color: var(--text-dark); 
+            text-decoration: none; 
+            position: relative;
+            z-index: 1;
+            padding: 0 10px;
+        }
+
+        /* 로고에도 메인과 같은 와사비 하이라이트 효과 적용 */
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 70%;
+            bottom: 5%;
+            left: 0;
+            background-color: var(--wasabi);
+            z-index: -1;
+            opacity: 0.8;
+            border-radius: 4px;
+            transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .logo:hover::after { width: 100%; }
+
+        .nav-menu { display: flex; gap: 10px; list-style: none; }
+        .nav-link { font-family: var(--font-heading); font-size: 1rem; font-weight: 500; color: var(--text-dark); text-decoration: none; padding: 10px 15px; position: relative; transition: color 0.3s ease; }
+        
+        /* 메뉴 하단 오렌지 라인 애니메이션 */
+        .nav-link::after { 
+            content: ''; 
+            position: absolute; 
+            width: 0; 
+            height: 4px; 
+            bottom: 0; 
+            left: 15px; 
+            background-color: var(--persimmon); 
+            border-radius: 2px; 
+            transition: width 0.3s ease; 
+        }
+        .nav-link:hover { color: var(--persimmon); }
+        .nav-link:hover::after { width: calc(100% - 30px); }
+        .active::after { width: calc(100% - 30px); }
+
+        /* AI Video Section */
+        section { padding: 80px 60px; margin-top: 20px; }
+        h2 { 
+            font-family: var(--font-heading); 
+            font-size: 2.5rem; 
+            margin-bottom: 30px; 
+            color: var(--mocha-mousse); 
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, var(--persimmon), transparent);
+        }
+
+        .intro-text { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 60px; text-align: center; }
+
+        .video-container { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+        
+        /* 비디오 너비 50% 유지 및 중앙 정렬 */
+        .video-wrapper { 
+            width: 50%; 
+            border-radius: 30px; 
+            overflow: hidden; 
+            background: #000; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2); 
+            border: 10px solid #fff; 
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        .video-wrapper:hover { transform: scale(1.02) translateY(-10px); }
+        video { width: 100%; display: block; }
+
+        .video-desc { text-align: center; max-width: 700px; padding: 20px; }
+        .video-desc h3 { font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 20px; color: var(--persimmon); }
+        .video-desc p { color: var(--text-muted); font-size: 1.05rem; }
+
+        @media (max-width: 992px) {
+            .video-wrapper { width: 80%; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 50px 25px; }
+            .video-wrapper { width: 100%; }
+            nav { flex-direction: column; gap: 20px; padding: 30px; }
+            h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 상단 네비게이션 -->
+        <nav class="glass">
+            <a href="index.html" class="logo">소우</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html#expertise" class="nav-link">보유 역량</a></li>
+                <li class="nav-item"><a href="index.html#experience" class="nav-link">주요 경력</a></li>
+                <li class="nav-item"><a href="index.html#clinicals" class="nav-link">임상 경험</a></li>
+                <li class="nav-item"><a href="ai-stories.html" class="nav-link active">AI 영상 스토리</a></li>
+            </ul>
+        </nav>
+
+        <!-- AI 영상 스토리 메인 -->
+        <section class="glass">
+            <h2>AI 영상 스토리</h2>
+            <p class="intro-text">
+                생성형 AI 기술과 예술적 감성을 결합하여 탄생한 스토리텔링 영상입니다.<br>
+                기술이 전하는 따뜻한 메시지와 시각적 경험을 통해 새로운 융합 예술의 가능성을 제시합니다.
+            </p>
+
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- 포스터 이미지는 자연스러운 샘플 이미지로 설정 -->
+                    <video controls poster="https://picsum.photos/800/450?nature">
+                        <source src="봄카페동영상.mp4" type="video/mp4">
+                        브라우저가 동영상 재생을 지원하지 않습니다.
+                    </video>
+                </div>
+                <div class="video-desc">
+                    <h3>대표 작품: 봄카페 스토리</h3>
+                    <p>
+                        봄의 따스한 햇살과 카페의 여유로운 분위기를 AI 영상 기법으로 시각화한 프로젝트입니다. <br>
+                        인공지능이 생성한 감각적인 이미지에 동적인 생명력을 불어넣어 소우만의 독창적인 스토리텔링을 완성했습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 배경 마우스 인터랙션 (디지털 질감 구현)
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            document.body.style.backgroundImage = `
+                radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255, 107, 53, 0.08) 0%, transparent 30%),
+                radial-gradient(circle at ${100 - (x * 100)}% ${100 - (y * 100)}%, rgba(181, 209, 57, 0.08) 0%, transparent 30%)
+            `;
+        });
+
+        // 등장 애니메이션 효과
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.glass');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 1s cubic-bezier(0.16, 1, 0.3, 1)';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+        });
+    </script>
+</body>
+</html>
